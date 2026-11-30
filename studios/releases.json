@@ -1,0 +1,19 @@
+{
+  "_todo": "TODO: Replace every spotify and appleMusic value of \"#\" with the real release URL.",
+  "releases": [
+    {
+      "title": "Placeholder release 1",
+      "artist": "Vaulted Shelf Studios",
+      "note": "Title and streaming links to be added.",
+      "spotify": "#",
+      "appleMusic": "#"
+    },
+    {
+      "title": "Placeholder release 2",
+      "artist": "Vaulted Shelf Studios",
+      "note": "Title and streaming links to be added.",
+      "spotify": "#",
+      "appleMusic": "#"
+    }
+  ]
+}

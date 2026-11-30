@@ -1,0 +1,149 @@
+/* Vaulted Shelf Studios — page styles. Uses site.css tokens. Mobile first. */
+
+.studio-sec {
+  text-align: center;
+  max-width: 38rem;
+  margin: 2.4rem auto 1rem;
+}
+.studio-sec h2 { margin-bottom: 0.4rem; }
+.studio-sec p { color: var(--muted); }
+
+.studio-mascots { margin: 0; }
+.studio-mascot {
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: var(--gun-2);
+  border: 1px solid rgba(243, 208, 137, 0.18);
+}
+.studio-mascot figure { margin: 0; }
+.studio-mascot .thumb {
+  aspect-ratio: 5 / 7;
+  background: #0a0b0e;
+  position: relative;
+}
+.studio-mascot .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.studio-mascot figcaption { padding: 0.65rem 0.7rem 0.8rem; }
+.studio-mascot .nm {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.studio-mascot .st {
+  margin-top: 0.3rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.studio-ph span {
+  display: block;
+  max-width: 8.5rem;
+  margin: 0.15rem auto 0;
+  line-height: 1.35;
+}
+
+.studio-releases {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.studio-release {
+  padding: 1.15rem 1.05rem 1.15rem;
+  background: linear-gradient(180deg, rgba(30, 33, 39, 0.72), rgba(12, 13, 17, 0.9));
+  border: 1px solid rgba(243, 208, 137, 0.22);
+  border-radius: 1rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+.studio-release h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  line-height: 1.3;
+}
+.studio-artist {
+  margin-top: 0.25rem;
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+.studio-note {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.studio-release-actions {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+}
+.studio-release-actions .btn { width: 100%; }
+
+.studio-player {
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #050608;
+  border: 1px solid rgba(243, 208, 137, 0.22);
+}
+.studio-player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.studio-player-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.studio-player-note {
+  margin: 0.7rem auto 0;
+  max-width: 36rem;
+  text-align: center;
+}
+
+.studio-follow {
+  display: grid;
+  gap: 0.7rem;
+  width: min(100%, 22rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.studio-follow .btn { width: 100%; }
+
+.studio-empty {
+  text-align: center;
+  padding: 1.4rem 1rem;
+  color: var(--dim);
+  border: 1px dashed rgba(243, 208, 137, 0.3);
+  border-radius: 0.9rem;
+}
+
+.studio-legal {
+  max-width: 36rem;
+  margin: 0.9rem auto 0;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+@media (min-width: 640px) {
+  .studio-release-actions { grid-template-columns: 1fr 1fr; }
+  .studio-follow {
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 36rem);
+  }
+}
+@media (min-width: 720px) {
+  .studio-releases { grid-template-columns: 1fr 1fr; gap: 1rem; }
+}

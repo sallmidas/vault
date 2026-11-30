@@ -251,6 +251,23 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--dim);
 }
 .forged span { color: var(--gold-deep); }
+.hero-studio-link {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hero-studio-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.hero-studio-link a:hover { color: var(--gold-bright); }
 
 .scroll-hint {
   position: absolute;
