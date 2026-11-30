@@ -68,7 +68,10 @@ window.VAULT_DATA = {
     "029": { name: "Tumbler", line: "Vault After Dark", pop: "Set 1 · #1 · 2/12", tier: "Original", art: true, series: "after-dark-1", setNo: 1, copy: "2/12" },
     "030": { name: "Ace the Vault Mind", line: "Vault After Dark", pop: "Set 1 · #3 · 2/12", tier: "Original", art: true, series: "after-dark-1", setNo: 3, copy: "2/12" },
     "031": { name: "The Vault Queen", line: "Vault After Dark", pop: "Set 1 · #4 · 3/12", tier: "Original", art: true, series: "after-dark-1", setNo: 4, copy: "3/12" },
-    "032": { name: "Buzzby", line: "Vault After Dark", pop: "Set 1 · #5 · 2/12", tier: "Original", art: true, series: "after-dark-1", setNo: 5, copy: "2/12" }
+    "032": { name: "Buzzby", line: "Vault After Dark", pop: "Set 1 · #5 · 2/12", tier: "Original", art: true, series: "after-dark-1", setNo: 5, copy: "2/12" },
+    "033": { name: "Ace the Vault Mind", line: "Vault After Dark", pop: "Set 1 · #3 · 3/12", tier: "Original", art: true, series: "after-dark-1", setNo: 3, copy: "3/12" },
+    "034": { name: "Lil' Lockette", line: "Vault After Dark", pop: "Set 1 · #2 · 3/12", tier: "Original", art: true, series: "after-dark-1", setNo: 2, copy: "3/12" },
+    "035": { name: "The Vault Queen", line: "Vault After Dark", pop: "Set 1 · #4 · 4/12", tier: "Original", art: true, series: "after-dark-1", setNo: 4, copy: "4/12" }
   },
   // Vault Videos. src paths are relative to the site root.
   videos: {
