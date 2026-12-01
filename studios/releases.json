@@ -1,5 +1,5 @@
 {
-  "_todo": "TODO: Replace remaining \"#\" values with real release URLs. Wanna Play still needs an Apple Music link.",
+  "_todo": "TODO: Replace remaining \"#\" Apple Music links with real release URLs.",
   "releases": [
     {
       "title": "Wanna Play",
@@ -9,10 +9,17 @@
       "appleMusic": "#"
     },
     {
-      "title": "Placeholder release 2",
-      "artist": "Vaulted Shelf Studios",
-      "note": "Title and streaming links to be added.",
-      "spotify": "#",
+      "title": "Tumbler Talk",
+      "artist": "Lil Pick feat. Lockette",
+      "note": "Single.",
+      "spotify": "https://open.spotify.com/album/4UK1qKqnFEuvsm4KCZfXhQ",
+      "appleMusic": "#"
+    },
+    {
+      "title": "Last Play Date (Vault Trance Mix)",
+      "artist": "Lil Pick",
+      "note": "Single.",
+      "spotify": "https://open.spotify.com/album/2IYbHEg4dwf6HZG40MjRpF",
       "appleMusic": "#"
     }
   ]
