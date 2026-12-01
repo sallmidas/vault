@@ -1,6 +1,6 @@
 /* Vaulted Shelf Studios — page behavior only.
    No Supabase, no vault registry, no claim flow.
-   TODO: Replace placeholder "#" URLs in releases.json with real Spotify and Apple Music links.
+   TODO: Replace remaining "#" URLs in releases.json. Wanna Play still needs an Apple Music link.
    TODO: Replace STUDIO_PLAYLIST_ID with the real YouTube playlist ID. */
 (function () {
   "use strict";

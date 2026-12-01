@@ -1,11 +1,11 @@
 {
-  "_todo": "TODO: Replace every spotify and appleMusic value of \"#\" with the real release URL.",
+  "_todo": "TODO: Replace remaining \"#\" values with real release URLs. Wanna Play still needs an Apple Music link.",
   "releases": [
     {
-      "title": "Placeholder release 1",
-      "artist": "Vaulted Shelf Studios",
-      "note": "Title and streaming links to be added.",
-      "spotify": "#",
+      "title": "Wanna Play",
+      "artist": "Lil Pick",
+      "note": "Single.",
+      "spotify": "https://open.spotify.com/album/4lExrTabp75en7OftXDcZG",
       "appleMusic": "#"
     },
     {
