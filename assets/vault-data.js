@@ -72,7 +72,9 @@ window.VAULT_DATA = {
     "033": { name: "Ace the Vault Mind", line: "Vault After Dark", pop: "Set 1 · #3 · 3/12", tier: "Original", art: true, series: "after-dark-1", setNo: 3, copy: "3/12" },
     "034": { name: "Lil' Lockette", line: "Vault After Dark", pop: "Set 1 · #2 · 3/12", tier: "Original", art: true, series: "after-dark-1", setNo: 2, copy: "3/12" },
     "035": { name: "The Vault Queen", line: "Vault After Dark", pop: "Set 1 · #4 · 4/12", tier: "Original", art: true, series: "after-dark-1", setNo: 4, copy: "4/12" },
-    "036": { name: "Lil Wing", line: "Vault After Dark", pop: "Set 1 · #5 · 3/12", tier: "Original", art: true, series: "after-dark-1", setNo: 5, copy: "3/12" }
+    "036": { name: "Lil Wing", line: "Vault After Dark", pop: "Set 1 · #5 · 3/12", tier: "Original", art: true, series: "after-dark-1", setNo: 5, copy: "3/12" },
+    "037": { name: "The Vault Queen", line: "Vault After Dark", pop: "Set 1 · #4 · 5/12", tier: "Original", art: true, series: "after-dark-1", setNo: 4, copy: "5/12" },
+    "038": { name: "Tumbler", line: "Vault After Dark", pop: "Set 1 · #1 · 3/12", tier: "Original", art: true, series: "after-dark-1", setNo: 1, copy: "3/12" }
   },
   // Vault Videos. src paths are relative to the site root.
   videos: {
