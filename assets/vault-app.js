@@ -267,7 +267,8 @@
     ["videos", "Vault Videos", BASE + "videos/"],
     ["wall", "Claimed Wall", BASE + "wall/"],
     ["vault", "My Vault", BASE + "vault/"],
-    ["shop", "Shop", STORE]
+    ["shop", "Shop", STORE],
+    ["studios", "Vaulted Shelf Studios", BASE + "studios/"]
   ];
   function renderNav() {
     var slot = $("#vnav-slot");

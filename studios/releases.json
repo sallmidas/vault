@@ -1,0 +1,29 @@
+{
+  "_todo": "TODO: Replace remaining \"#\" Apple Music links with real release URLs.",
+  "releases": [
+    {
+      "title": "Wanna Play",
+      "artist": "Lil Pick",
+      "note": "Single.",
+      "cover": "art/covers/wanna-play.jpg",
+      "spotify": "https://open.spotify.com/album/4lExrTabp75en7OftXDcZG",
+      "appleMusic": "#"
+    },
+    {
+      "title": "Tumbler Talk",
+      "artist": "Lil Pick feat. Lockette",
+      "note": "Single.",
+      "cover": "art/covers/tumbler-talk.jpg",
+      "spotify": "https://open.spotify.com/album/4UK1qKqnFEuvsm4KCZfXhQ",
+      "appleMusic": "#"
+    },
+    {
+      "title": "Last Play Date (Vault Trance Mix)",
+      "artist": "Lil Pick",
+      "note": "Single.",
+      "cover": "art/covers/last-play-date-vault-trance-mix.jpg",
+      "spotify": "https://open.spotify.com/album/2IYbHEg4dwf6HZG40MjRpF",
+      "appleMusic": "#"
+    }
+  ]
+}
