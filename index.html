@@ -6,13 +6,13 @@
   <script src="assets/vault-claim-link.js"></script>
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080b">
-  <meta name="description" content="The Vaulted Shelf — One Key · One Vault. Funko Pops and collectibles. Claim your Vault Collector Card, build your vault, and watch the collection come alive.">
+  <meta name="description" content="The Vaulted Shelf: original music, characters and collectibles. Meet Lil Pick, Lockette and Lil Wing, watch the vault videos, and shop the collection.">
   <title>The Vaulted Shelf</title>
   <link rel="canonical" href="https://vaultedshelf.com/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/plaque-700.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:title" content="The Vaulted Shelf">
-  <meta property="og:description" content="One Key · One Vault. Funko Pops and collectibles.">
+  <meta property="og:description" content="Original music, characters and collectibles. One Key · One Vault.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vaultedshelf.com/">
   <meta property="og:image" content="https://vaultedshelf.com/assets/hero-desktop.jpg">
@@ -21,8 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" type="image/webp" href="assets/hero-desktop.webp" imagesrcset="assets/hero-desktop-1280.webp 1280w, assets/hero-desktop.webp 1920w" imagesizes="100vw" media="(min-width: 720px)">
-  <link rel="preload" as="image" type="image/webp" href="assets/hero-mobile.webp" imagesrcset="assets/hero-mobile-720.webp 720w, assets/hero-mobile.webp 1080w" imagesizes="100vw" media="(max-width: 719px)">
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-bg.webp">
 
   <!--
     ============================================================
@@ -34,8 +33,8 @@
   -->
   <script>
     window.VAULT_CONFIG = {
-      // Live eBay store
-      ebayShopUrl: "store/",
+      // Shop page (the eBay store link lives on /shop/)
+      ebayShopUrl: "shop/",
 
       // This GitHub Pages site
       siteUrl: "https://vaultedshelf.com/",
@@ -77,26 +76,19 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="hero">
-    <picture class="hero-art">
-      <source media="(max-width: 719px)" type="image/webp"
-              srcset="assets/hero-mobile-720.webp 720w, assets/hero-mobile.webp 1080w"
-              sizes="100vw">
-      <source media="(max-width: 719px)" type="image/jpeg"
-              srcset="assets/hero-mobile-720.jpg 720w, assets/hero-mobile.jpg 1080w"
-              sizes="100vw">
-      <source type="image/webp"
-              srcset="assets/hero-desktop-1280.webp 1280w, assets/hero-desktop.webp 1920w"
-              sizes="100vw">
-      <img src="assets/hero-desktop.jpg"
+    <!-- Hero background: ONE swappable file, assets/hero-bg.webp (ideal 2400x1350, 16:9).
+         Keep the vault door on the right 55% and calm, dark space on the left 40% for the text. -->
+    <div class="hero-art">
+      <img src="assets/hero-bg.webp"
            width="1920" height="1080"
            alt="A massive circular vault door stands slightly open, gold light spilling over shelves of collectibles"
            fetchpriority="high" decoding="async">
-    </picture>
+    </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
 
     <div class="hero-content">
-      <p class="hero-kicker">Vault Collector Cards · 2026</p>
+      <p class="hero-kicker">Music <i aria-hidden="true">·</i> Characters <i aria-hidden="true">·</i> Collectibles</p>
 
       <h1 class="logo">
         <picture>
@@ -109,7 +101,7 @@
         </picture>
       </h1>
 
-      <p class="tagline">One Key <span class="tagline-dots" aria-hidden="true">·</span> One Vault</p>
+      <p class="tagline"><span>One Key</span> <span class="tagline-dots" aria-hidden="true">·</span> <span>One Vault</span></p>
 
       <p class="card-badge" id="card-badge" hidden></p>
       <p class="card-claim-hero" id="card-claim-hero" hidden></p>
@@ -117,19 +109,12 @@
       <div class="hero-ctas">
         <a class="btn btn-primary" href="vault/">Open My Vault</a>
         <a class="btn btn-ghost" id="btn-ebay"
-           href="store/"
-           target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          Shop on eBay
-        </a>
+           href="shop/">Visit the Shop</a>
       </div>
 
-      <p class="forged">Forged with <span>Ace</span> · 2026</p>
     </div>
 
-    <a class="scroll-hint" href="#found-key" aria-label="Scroll to collector cards">
+    <a class="scroll-hint" href="#pillars" aria-label="Scroll to explore">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -139,131 +124,59 @@
   <main id="main">
     <div class="vwrap cardpage" id="card-page" hidden></div>
     <div id="home-content">
-      <section class="vwrap home-cards" id="cards" aria-labelledby="cards-title">
-        <div class="vhead"><p class="kicker">Vault After Dark · Set 1</p><h2 id="cards-title">Original Vault Cards</h2>
-        <p>The vault's own mascots. Six originals, each limited to 12.</p></div>
-        <ul class="cgrid cgrid-showcase" id="card-grid" aria-label="Vault After Dark Set 1"></ul>
-        <div class="teasers">
-          <a class="teaser" href="videos/"><h3>Vault Videos</h3><p>The collection comes alive. Original reveals and music videos from the vault.</p><span class="go">Press play →</span></a>
-          <a class="teaser" href="wall/"><h3>Claimed by you</h3><p>Every key finds a keeper. Meet the collectors making the vault their own.</p><span class="go">See the wall →</span></a>
-        </div>
-      </section>
-    <div class="wrap" style="margin-top:1.4rem">
-
-      <section class="panel reveal claim-howto" id="claim-card" aria-labelledby="claim-card-title">
-        <div class="panel-corners" aria-hidden="true">
-          <span class="tl"></span><span class="tr"></span>
-          <span class="bl"></span><span class="br"></span>
-        </div>
-        <p class="kicker">How claiming works</p>
-        <h2 id="claim-card-title">Claim Your Vault Card 🗝️</h2>
-        <p>Your eBay or Mercari order unlocks your digital Collector Card and adds it to your personal Vaulted Shelf page.</p>
-        <ol class="claim-steps">
-          <li><span class="cs-num" aria-hidden="true">1</span><span>Find your order number in your eBay or Mercari purchase history.</span></li>
-          <li><span class="cs-num" aria-hidden="true">2</span><span>Tap <strong>Claim My Card</strong>.</span></li>
-          <li><span class="cs-num" aria-hidden="true">3</span><span>Enter the order number and the shipping ZIP.</span></li>
-          <li><span class="cs-num" aria-hidden="true">4</span><span>The card lands on your personal page.</span></li>
-        </ol>
-        <div class="claim-howto-actions">
-          <a class="btn btn-primary" href="vault/#claim">Claim My Card</a>
-        </div>
-        <p class="claim-once-note">Each card can be claimed once.</p>
-      </section>
-
-      <section class="panel reveal" id="found-key" aria-labelledby="found-key-title">
-        <div class="panel-corners" aria-hidden="true">
-          <span class="tl"></span><span class="tr"></span>
-          <span class="bl"></span><span class="br"></span>
-        </div>
-        <p class="kicker">Vault Collector Cards</p>
-        <h2 id="found-key-title">You found a key</h2>
-        <p>Every order unlocks a numbered Collector Card: your one-of-one key and vault pair. Sign in, choose your handle, and enter your order number and shipping ZIP to claim it. Rewards and the crack-the-code puzzle are being forged.</p>
-        <ul class="rewards">
+      <section class="vwrap pillars" id="pillars" aria-label="Explore The Vaulted Shelf">
+        <ul class="pillar-grid">
           <li>
-            <span class="ico" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <circle cx="10" cy="16" r="5.2" stroke="#f3d089" stroke-width="1.7"/>
-                <circle cx="10" cy="16" r="2" fill="#f3d089"/>
-                <path d="M15 16h13" stroke="#f3d089" stroke-width="1.7" stroke-linecap="round"/>
-                <path d="M23 16v5M26.5 16v3.5" stroke="#f3d089" stroke-width="1.7" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="name">Gold key pin / keychain</span>
-            <span class="soon">Coming soon</span>
+            <a class="pillar" href="videos/">
+              <span class="pillar-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M12 24V8l13-3v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="24" r="3.2" stroke="currentColor" stroke-width="1.6"/><circle cx="22" cy="21" r="3.2" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <h2>Music</h2>
+              <p>Original songs and music videos from the vault.</p>
+              <span class="go">Watch &amp; listen →</span>
+            </a>
           </li>
           <li>
-            <span class="ico" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <rect x="6" y="8" width="14" height="16" rx="1.5" stroke="#f3d089" stroke-width="1.7"/>
-                <rect x="12" y="6" width="14" height="16" rx="1.5" stroke="#f3d089" stroke-width="1.7"/>
-              </svg>
-            </span>
-            <span class="name">Stickers</span>
-            <span class="soon">Coming soon</span>
+            <a class="pillar" href="artists/">
+              <span class="pillar-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="11" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M6 27c1.2-5.2 5.1-8 10-8s8.8 2.8 10 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <h2>Artists</h2>
+              <p>Meet Lil Pick, Lockette and Lil Wing.</p>
+              <span class="go">Meet the artists →</span>
+            </a>
           </li>
           <li>
-            <span class="ico" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M7 9h18v14H7z" stroke="#f3d089" stroke-width="1.7"/>
-                <path d="M7 9l9 6 9-6" stroke="#f3d089" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M11 7.5c0-2 2.2-3.5 5-3.5s5 1.5 5 3.5" stroke="#f3d089" stroke-width="1.7" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="name">Patch</span>
-            <span class="soon">Coming soon</span>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <rect x="7" y="6" width="18" height="20" rx="1.2" stroke="#f3d089" stroke-width="1.7"/>
-                <path d="M11 12h10M11 16h10M11 20h6" stroke="#f3d089" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="name">Prints</span>
-            <span class="soon">Coming soon</span>
-          </li>
-          <li class="capstone">
-            <span class="ico" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M8 13l2.2-5.2L16 6l5.8 1.8L24 13l-2 3H10z" stroke="#ffe6a8" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M16 6v10" stroke="#ffe6a8" stroke-width="1.6"/>
-                <circle cx="11" cy="22.5" r="3.4" stroke="#ffe6a8" stroke-width="1.6"/>
-                <path d="M14.2 22.5H26" stroke="#ffe6a8" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M22 22.5v4M25 22.5v2.6" stroke="#ffe6a8" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="name">Founder’s Vault Key</span>
-            <span class="soon">Coming soon</span>
+            <a class="pillar" href="shop/">
+              <span class="pillar-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 10h20l-1.6 15.2a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8L6 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 13V9a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <h2>Shop</h2>
+              <p>Funko Pops and collectibles on eBay.</p>
+              <span class="go">Shop the vault →</span>
+            </a>
           </li>
         </ul>
       </section>
 
-      <section class="panel reveal" aria-labelledby="founders-title">
-        <div class="panel-corners" aria-hidden="true">
-          <span class="tl"></span><span class="tr"></span>
-          <span class="bl"></span><span class="br"></span>
-        </div>
-        <p class="kicker">Premium run</p>
-        <h2 id="founders-title">Founder’s Collection</h2>
-        <p>A premium Founder’s Collection is on the way — a run of about 100 with a raised, tactile finish. Every buyer can upgrade within a year of their order, through the eBay shop. The same card number. The same character. A new level of vault.</p>
-        <p><span class="soon">Coming soon</span></p>
-      </section>
+      <div class="wrap home-flow">
+        <!-- Latest release. Cover art slot: add a square cover image here when it is ready. -->
+        <section class="panel spotlight reveal" id="latest" aria-labelledby="latest-title">
+          <p class="kicker">Latest release · Out Dec 18</p>
+          <h2 id="latest-title">Tumble Talk (Explicit)</h2>
+          <p class="spot-by">Lil Pick ft. Lockette</p>
+          <p>Lil Pick's first explicit song. Dark horror-drill built on a music-box loop, lock-click effects and a beat switch that goes off.</p>
+          <div class="spot-actions">
+            <a class="btn btn-primary" href="https://distrokid.com/hyperfollow/lilpick/tumble-talk" target="_blank" rel="noopener noreferrer">Pre-save</a>
+            <a class="btn btn-ghost" href="artists/lil-pick/">Meet Lil Pick</a>
+          </div>
+        </section>
 
-      <section class="shop reveal" aria-labelledby="shop-title">
-        <h2 id="shop-title">Shop the vault</h2>
-        <div class="btns">
-          <a class="btn btn-primary" id="btn-ebay-footer"
-             href="store/"
-             target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Shop on eBay
-          </a>
-        </div>
-      </section>
+        <section class="panel reveal vault-cta" id="my-vault" aria-labelledby="vault-cta-title">
+          <p class="kicker">Collectors</p>
+          <h2 id="vault-cta-title">Open your Vault</h2>
+          <p>Own a Vault Collector Card? Sign in with your email, then claim it with your order number and shipping ZIP.</p>
+          <div class="spot-actions">
+            <a class="btn btn-primary" href="vault/">Open My Vault</a>
+            <a class="btn btn-ghost" href="cards/">Browse Vault Cards</a>
+          </div>
+        </section>
 
-      <section class="panel join reveal" id="join" aria-labelledby="join-title">
+        <section class="panel join reveal" id="join" aria-labelledby="join-title">
         <div class="panel-corners" aria-hidden="true">
           <span class="tl"></span><span class="tr"></span>
           <span class="bl"></span><span class="br"></span>
@@ -291,13 +204,13 @@
           <p class="join-status" id="join-status" role="status" aria-live="polite"></p>
         </form>
       </section>
-    </div>
+      </div>
     </div>
   </main>
 
   <div id="vfoot-slot">
   <footer class="vfoot">
-    <nav aria-label="Footer"><a href="artists/">Artists</a></nav>
+    <nav aria-label="Footer"><a href="cards/">Vault Cards</a><a href="videos/">Vault Videos</a><a href="artists/">Artists</a><a href="vault/">My Vault</a><a href="shop/">Shop</a></nav>
     <p>The Vaulted Shelf · One Key · One Vault</p>
     <p class="vfoot-contact"><span class="vfoot-kicker">Contact the vault</span>
       For press, collabs and important inquiries.<br>

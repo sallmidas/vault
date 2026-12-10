@@ -8,7 +8,7 @@
   var DATA = window.VAULT_DATA || { cards: {}, videos: {}, videoOrder: [] };
   var BASE = document.body.getAttribute("data-base") || "";
   var PAGE = document.body.getAttribute("data-page") || "home";
-  var STORE = BASE + (cfg.storePath || "store/");
+  var STORE = BASE + (cfg.storePath || "shop/");
 
   // ---------- utils ----------
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -263,10 +263,9 @@
 
   // ---------- Nav + footer ----------
   var NAV = [
-    ["cards", "Vault Cards", BASE + "#cards"],
+    ["cards", "Vault Cards", BASE + "cards/"],
     ["videos", "Vault Videos", BASE + "videos/"],
     ["artists", "Artists", BASE + "artists/"],
-    ["wall", "Claimed Wall", BASE + "wall/"],
     ["vault", "My Vault", BASE + "vault/"],
     ["shop", "Shop", STORE]
   ];
@@ -281,7 +280,7 @@
     slot.outerHTML =
       '<a class="skip-link" href="#main">Skip to content</a>' +
       '<nav class="vnav' + (overlay ? " is-overlay" : "") + '" aria-label="Main">' +
-        '<a class="vnav-brand" href="' + (BASE || "./") + '">' + VAULT_SVG + '<span>The Vaulted Shelf</span></a>' +
+        '<a class="vnav-brand" href="' + (BASE || "./") + '">' + '<img class="vnav-logo" src="' + BASE + 'assets/logo.webp" width="512" height="512" alt=""><span>The Vaulted Shelf</span></a>' +
         '<ul class="vnav-links">' + links + '</ul>' +
         '<a class="vnav-account" id="vnav-account" href="' + BASE + 'vault/">Sign in</a>' +
         '<button class="vnav-menu" type="button" aria-expanded="false" aria-controls="vnav-drawer" aria-label="Menu">' +
@@ -311,11 +310,20 @@
   function vaultContactAddr() {
     return ["vaulted", "shelf"].join("") + "@" + ["gmail", "com"].join(".");
   }
+  // Social accounts shown in the footer. Add or edit entries here: [network, url, handle].
+  var SOCIALS = [
+    ["Instagram", "https://www.instagram.com/vaultedshelfstudios/", "@vaultedshelfstudios"],
+    ["TikTok", "https://www.tiktok.com/@vaultedshelfstudi", "@vaultedshelfstudi"],
+    ["YouTube", "https://www.youtube.com/@VaultedShelfStudios", "@VaultedShelfStudios"]
+  ];
   function renderFooter() {
     var slot = $("#vfoot-slot");
     if (!slot) return;
     var fallback = "vaultedshelf [at] gmail [dot] com";
-    slot.outerHTML = '<footer class="vfoot"><nav aria-label="Footer">' + NAV.map(function (n) {
+    slot.outerHTML = '<footer class="vfoot"><img class="vfoot-logo" src="' + BASE + 'assets/logo.webp" width="512" height="512" alt="The Vaulted Shelf" loading="lazy">' +
+      '<ul class="vfoot-social" aria-label="Follow The Vaulted Shelf">' + SOCIALS.map(function (x) {
+        return '<li><a href="' + x[1] + '" target="_blank" rel="noopener noreferrer">' + x[0] + ' <span>' + x[2] + '</span></a></li>';
+      }).join("") + '</ul><nav aria-label="Footer">' + NAV.map(function (n) {
       return '<a href="' + n[2] + '">' + n[1] + '</a>';
     }).join("") + '</nav><p>The Vaulted Shelf · One Key · One Vault</p>' +
       '<p class="tiny">Not affiliated with or endorsed by Funko or any rights holder.</p>' +
@@ -323,7 +331,7 @@
       'For press, collabs and important inquiries.<br>' +
       '<a class="vfoot-mail" id="vfoot-mail">' + fallback + '</a></p>' +
       '<p class="vfoot-odometer" id="vfoot-views" hidden></p>' +
-      '<p class="forged-badge">Forged with <b>Ace</b> · 2026</p></footer>';
+      '</footer>';
     var mail = $("#vfoot-mail");
     if (mail) {
       var addr = vaultContactAddr();
@@ -532,12 +540,12 @@
       if (mode === "order_zip") {
         box.innerHTML =
           '<h2>' + (cardNo ? "Claim Card No. " + cardNo : "Claim My Card") + '</h2>' +
-          '<p class="c-intro">Enter the order number from your eBay or Mercari purchase history and your shipping ZIP. We check both privately and never show them.</p>' +
+          '<p class="c-intro">Enter the order number from your eBay purchase history and your shipping ZIP. We check both privately and never show them.</p>' +
           '<form class="vform" novalidate data-k="order-zip">' +
             '<div class="claim-form-row">' +
               '<div class="vfield"><label for="c-order">Order number</label>' +
               '<input id="c-order" autocomplete="off" spellcheck="false" maxlength="40" required placeholder="e.g. 12-34567-89012 or m12345678901" aria-describedby="c-order-help">' +
-              '<p class="help" id="c-order-help">From your eBay or Mercari purchase history.</p></div>' +
+              '<p class="help" id="c-order-help">From your eBay purchase history.</p></div>' +
               '<div class="vfield"><label for="c-zip">Shipping ZIP</label>' +
               '<input id="c-zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" required placeholder="12345" aria-describedby="c-zip-help">' +
               '<p class="help" id="c-zip-help">5-digit shipping ZIP code.</p></div>' +
@@ -565,7 +573,7 @@
           var rawOrder = orderInp.value.trim();
           var rawZip = zipInp.value.trim();
           if (!normOrder(rawOrder)) {
-            setStatus(st, "Enter your full eBay or Mercari order number.", "is-error");
+            setStatus(st, "Enter your full eBay order number.", "is-error");
             orderInp.focus();
             return;
           }
@@ -791,7 +799,7 @@
           themeBlock +
           storyHtml + songPendingHtml +
           '<section class="vpanel teaser-soon" aria-labelledby="cp-soon"><h2 id="cp-soon">Coming soon from the Vault</h2><p>More collector cards, original videos, and keys to the Founder\'s Collection. Watch this space.</p></section>' +
-          '<a class="btn btn-primary" href="' + STORE + '" rel="noopener">Shop on eBay</a>' +
+          '<a class="btn btn-primary" href="' + STORE + '">Visit the shop</a>' +
           '<div class="cp-nav">' +
             (prev ? '<a class="btn btn-ghost btn-sm" href="' + cardUrl(prev) + '">← No. ' + prev + '</a>' : "<span></span>") +
             (next ? '<a class="btn btn-ghost btn-sm" href="' + cardUrl(next) + '">No. ' + next + ' →</a>' : "<span></span>") +
@@ -833,9 +841,9 @@
       claimBox.hidden = false;
       claimFlow(claimBox, { cardNo: no, founder: founder,
         signInNote: founder ? "This Founder's card is reserved for the Founder claim. It unlocks once, with the private Founder code."
-                  : "Your order number and shipping ZIP are your key. Sign in with your email, pick a handle, then enter your eBay or Mercari order number and shipping ZIP to unlock this card.",
+                  : "Your order number and shipping ZIP are your key. Sign in with your email, pick a handle, then enter your eBay order number and shipping ZIP to unlock this card.",
         signInStep4: founder ? "Enter the private Founder code." : "Enter your order number and shipping ZIP.",
-        signInAfter: founder ? "" : "Find your order number in your eBay or Mercari purchase history. We check it and your shipping ZIP privately and never show them.",
+        signInAfter: founder ? "" : "Find your order number in your eBay purchase history. We check it and your shipping ZIP privately and never show them.",
         onClaimed: load });
     }
     function load() {
@@ -938,9 +946,9 @@
         (leaders.length ? '<ol class="lb-list">' + leaders.map(function (l, i) {
           return '<li class="lb-item"><span class="lb-rank">' + (i + 1) + '</span><span>' + (l.is_handle ? "@" : "") + esc(l.name) + '<br><span class="tiny">since ' + esc(fmtDate(l.first_claim)) + '</span></span><span class="lb-count">' + l.cards + '</span></li>';
         }).join("") + '</ol>' : '<div class="empty-state"><strong>First spot is open</strong>The first collector to claim a card takes No. 1.</div>') +
-        '<h2 class="section-title">Waiting in the vault</h2><ul class="cgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + waiting.map(function (n) {
+        '</section></div><section class="wall-waiting" aria-labelledby="w-wait"><h2 class="section-title" id="w-wait">Waiting in the vault</h2><ul class="cgrid">' + waiting.map(function (n) {
           return '<li class="ctile is-sealed"><a href="' + cardUrl(n) + '"><div class="thumb" aria-hidden="true">' + VAULT_SVG + '</div><div class="meta"><div class="no">No. ' + n + '</div><div class="st is-sealed-tag">Awaiting its keeper</div></div></a></li>';
-        }).join("") + '</ul></section></div>';
+        }).join("") + '</ul></section>';
       rpc("vault_view_stats").then(function (stats) {
         var cards = (stats && stats.cards) || [];
         if (!cards.length) return;
@@ -1031,7 +1039,7 @@
         (cards.length ? '<ul class="cgrid">' + cards.map(function (c) {
           var info = cardInfo(c.card_no);
           return '<li class="ctile"><a href="' + cardUrl(c.card_no) + '"><div class="thumb">' + cardThumb(c.card_no, info) + '</div><div class="meta"><div class="no">No. ' + esc(c.card_no) + '</div><div class="nm">' + esc(c.character) + '</div><div class="st is-claimed">Claimed ' + esc(fmtDate(c.claimed_at)) + '</div></div></a></li>';
-        }).join("") + '</ul>' : '<div class="empty-state"><strong>Your vault is empty</strong>Claim your first card below with your eBay or Mercari order number and shipping ZIP.</div>') +
+        }).join("") + '</ul>' : '<div class="empty-state"><strong>Your vault is empty</strong>Claim your first card below with your eBay order number and shipping ZIP.</div>') +
       '</section>' +
       '<section class="vpanel" id="mv-claim" style="margin-top:1.2rem"></section>' +
       '<section class="vpanel" aria-labelledby="mv-founder"><h2 id="mv-founder">Founder\'s Collection</h2>' +
@@ -1107,6 +1115,7 @@
     if (cardParam !== null && no) { document.body.classList.add("is-card"); var nv = $(".vnav"); if (nv) nv.classList.remove("is-overlay"); renderCardPage(no); }
     renderGallery();
   }
+  if (PAGE === "cards") { renderGallery(); renderWall(); }
   if (PAGE === "wall") renderWall();
   if (PAGE === "videos") renderVideos();
   if (PAGE === "vault") renderMyVault();

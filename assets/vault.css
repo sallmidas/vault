@@ -263,7 +263,7 @@ body.is-card .vnav { position: sticky; background: rgba(7,8,11,.94); border-bott
 #card-page[hidden] { display:none; }
 #cards { scroll-margin-top: calc(var(--nav-h) + 1rem); }
 #cards-title { font-size:clamp(1.4rem,5vw,2rem); }
-@media (min-width: 980px) { #card-grid { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+@media (min-width: 980px) { #card-grid { grid-template-columns:repeat(3,minmax(0,1fr)); width:min(100%,56rem); margin-left:auto; margin-right:auto; } }
 #main:focus { outline:none; }
 a.wall-item { color: inherit; text-decoration: none; }
 a.wall-item:hover { border-color: rgba(243,208,137,0.45); }
@@ -841,3 +841,68 @@ a.wall-item:hover { border-color: rgba(243,208,137,0.45); }
 }
 .studio-mgmt-mail:hover,
 .studio-mgmt-mail:focus-visible { color: #ffe6a8; }
+
+/* ---------- Homepage flow: pillars, latest release, vault call-to-action ---------- */
+.pillars { margin-top: 0.4rem; padding-top: 2.4rem; padding-bottom: 0.4rem; scroll-margin-top: var(--nav-h); }
+.pillar-grid { list-style: none; display: grid; gap: 0.9rem; width: min(100%, 64rem); margin: 0 auto; }
+@media (min-width: 760px) { .pillar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; } }
+.pillar {
+  display: flex; flex-direction: column; align-items: flex-start; height: 100%;
+  padding: 1.4rem 1.3rem 1.3rem; border-radius: 1rem; text-decoration: none; color: inherit;
+  background: linear-gradient(170deg, rgba(243, 208, 137, 0.09), rgba(14, 15, 19, 0.92) 55%);
+  border: 1px solid rgba(243, 208, 137, 0.24);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pillar:hover, .pillar:focus-visible { border-color: rgba(243, 208, 137, 0.6); transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35); }
+.pillar-ico { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; color: var(--gold); border: 1px solid rgba(243, 208, 137, 0.35); border-radius: 0.7rem; margin-bottom: 0.9rem; }
+.pillar-ico svg { width: 1.45rem; height: 1.45rem; }
+.pillar h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+.pillar p { color: var(--muted); font-size: 0.97rem; }
+.pillar .go { margin-top: auto; padding-top: 1rem; color: var(--gold); font-size: 0.86rem; letter-spacing: 0.04em; }
+.home-flow { margin-top: 1.4rem; }
+.spotlight .spot-by { color: var(--gold) !important; font-family: var(--font-display); font-size: 0.8rem !important; letter-spacing: 0.16em; text-transform: uppercase; margin: -0.2rem 0 0.8rem; }
+.spot-actions { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+@media (min-width: 560px) { .spot-actions { grid-template-columns: 1fr 1fr; } }
+.spot-actions .btn { min-height: 3.35rem; border: 1px solid transparent; border-radius: 0; }
+.spot-actions .btn-primary { border-color: #e9c36f; }
+.spot-actions .btn-ghost { border-color: rgba(243, 208, 137, 0.7); }
+.cards-info { margin-top: 1.6rem; }
+.cards-shop { margin: 1.4rem auto 0; }
+.wall-waiting { margin-top: 1.6rem; }
+.wall-waiting .cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 900px) { .wall-waiting .cgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+#wall .ctile.is-sealed .st.is-sealed-tag { font-size: 0.56rem; letter-spacing: 0.06em; padding: 0.22rem 0.4rem; white-space: nowrap; }
+@media (min-width: 480px) { #wall .ctile.is-sealed .st.is-sealed-tag { font-size: 0.62rem; letter-spacing: 0.1em; padding: 0.25rem 0.6rem; } }
+/* An odd last song card spans the row instead of leaving a gap. */
+@media (min-width: 900px) { .song-grid .song-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 0.5rem); justify-self: center; } }
+.cards-wall { margin-top: 2.4rem; scroll-margin-top: var(--nav-h); }
+.cards-wall .vhead { scroll-margin-top: calc(var(--nav-h) + 0.5rem); }
+.vhead-title { font-family: var(--font-display); font-weight: 600; color: var(--gold-bright); font-size: clamp(1.6rem, 6vw, 2.2rem); letter-spacing: 0.06em; line-height: 1.15; }
+.cards-jump { margin-top: 0.5rem; font-size: 0.9rem; }
+.cards-jump a { text-decoration: none; }
+
+/* ---------- Shop page ---------- */
+.store-grid { list-style: none; display: grid; gap: 1rem; width: min(100%, 44rem); margin: 0 auto; }
+@media (min-width: 640px) { .store-grid { grid-template-columns: 1fr 1fr; } }
+.store { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.4rem 1.3rem; border-radius: 1rem; background: linear-gradient(170deg, rgba(243, 208, 137, 0.09), rgba(14, 15, 19, 0.92) 55%); border: 1px solid rgba(243, 208, 137, 0.24); }
+.store h2 { margin: 0; font-size: 1.3rem; }
+.store p { color: var(--muted); font-size: 0.97rem; flex: 1; }
+.store .btn { width: 100%; min-height: 3.2rem; margin-top: 0.5rem; border: 1px solid #e9c36f; border-radius: 0; }
+.store.is-soon { border-style: dashed; }
+.shop-notes { display: grid; gap: 1rem; width: min(100%, 44rem); margin: 1.6rem auto 0; }
+@media (min-width: 640px) { .shop-notes { grid-template-columns: 1fr 1fr; } }
+.shop-note { padding: 1.2rem 1.2rem 1.25rem; border-radius: 1rem; border: 1px solid rgba(243, 208, 137, 0.16); background: rgba(14, 15, 19, 0.7); }
+.shop-note h2 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.shop-note p { color: var(--muted); font-size: 0.95rem; }
+.shop-note p + p { margin-top: 0.5rem; }
+
+/* Nav logo: the same single logo file as the hero (assets/logo.webp). Sized by height so any aspect ratio works. */
+.vnav-brand .vnav-logo { height: 2.3rem; width: auto; max-width: 70vw; display: block; filter: drop-shadow(0 0 8px rgba(243, 208, 137, 0.2)); }
+.vnav-brand .vnav-logo { height: 2.3rem; width: 2.3rem; }
+.vnav-brand { gap: 0.6rem; }
+.vfoot .vfoot-logo { width: 3.6rem; height: 3.6rem; margin: 0 auto 0.9rem; display: block; }
+.vfoot .vfoot-social { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.3rem; margin: 0 0 1rem; padding: 0; }
+.vfoot .vfoot-social a { color: var(--gold); text-decoration: none; font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; display: inline-flex; flex-direction: column; align-items: center; min-height: 2.4rem; justify-content: center; gap: 0.1rem; }
+.vfoot .vfoot-social a span { font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.02em; text-transform: none; color: var(--muted); }
+.vfoot .vfoot-social a:hover, .vfoot .vfoot-social a:focus-visible { color: var(--gold-bright); }
+.vfoot .vfoot-social a:hover span { color: var(--ink); }

@@ -131,7 +131,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--gold);
   margin-bottom: 1rem;
   text-shadow: 0 0 18px rgba(243, 208, 137, 0.25);
+  text-wrap: balance;
 }
+.hero-kicker i { font-style: normal; margin: 0 0.1em; opacity: 0.7; }
 .logo { margin: 0 auto 0.2rem; }
 .logo img {
   width: min(28.5rem, 100%);
@@ -144,10 +146,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-family: var(--font-flourish);
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(1.4rem, 5vw, 1.95rem);
+  font-size: clamp(1.25rem, 2.6vw, 1.95rem);
   letter-spacing: 0.18em;
   color: var(--gold);
+  text-wrap: balance;
 }
+.tagline span { white-space: nowrap; }
 .tagline-dots { margin: 0 0.15em; opacity: 0.8; }
 
 .card-badge {
@@ -238,19 +242,22 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .hero-ctas {
   display: grid;
   gap: 0.7rem;
-  margin: 1.45rem auto 0;
+  margin: 1.6rem auto 0;
   width: min(100%, 22rem);
 }
-.forged {
-  margin-top: 1.15rem;
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--dim);
+/* Matched pair: identical type, size and border box; only the fill differs. */
+.hero-ctas .btn {
+  min-height: 3.35rem;
+  padding: 0.8rem 1.15rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: 0;
 }
-.forged span { color: var(--gold-deep); }
+.hero-ctas .btn-primary { border-color: #e9c36f; }
+.hero-ctas .btn-ghost { border-color: rgba(243, 208, 137, 0.7); }
 
 .scroll-hint {
   position: absolute;
@@ -407,6 +414,7 @@ h2 {
   line-height: 1.25;
   margin-bottom: 0.7rem;
 }
+.panel .kicker { white-space: normal; }
 .panel p { color: var(--muted); font-size: 1.02rem; }
 .panel p + p { margin-top: 0.7rem; }
 
@@ -652,11 +660,10 @@ footer .forged-badge b {
     flex: 1 0 auto;
   }
   .logo img { width: min(22.5rem, 92%); }
-  .hero-kicker { margin-bottom: 0.55rem; }
+  .hero-kicker { margin-bottom: 0.7rem; letter-spacing: 0.2em; }
   .tagline { font-size: clamp(1.28rem, 6.2vw, 1.55rem); }
   .hero-ctas { margin-top: 0.95rem; gap: 0.55rem; }
   .hero-ctas .btn { min-height: 3.05rem; }
-  .forged { margin-top: 0.8rem; }
   .card-badge { margin-top: 0.85rem; }
 }
 
@@ -668,7 +675,7 @@ footer .forged-badge b {
   .hero-art img { object-position: 78% center; }
   .hero-shade {
     background:
-      linear-gradient(90deg, rgba(7, 8, 11, 0.88) 0%, rgba(7, 8, 11, 0.55) 34%, rgba(7, 8, 11, 0.12) 58%, rgba(7, 8, 11, 0.35) 100%),
+      linear-gradient(90deg, rgba(7, 8, 11, 0.9) 0%, rgba(7, 8, 11, 0.7) 28%, rgba(7, 8, 11, 0.32) 48%, rgba(7, 8, 11, 0.08) 64%, rgba(7, 8, 11, 0.3) 100%),
       linear-gradient(180deg, rgba(7, 8, 11, 0.2) 0%, transparent 28%, rgba(7, 8, 11, 0.55) 100%);
   }
   .hero-glow {

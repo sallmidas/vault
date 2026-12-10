@@ -12,7 +12,7 @@ function check(name, fn) {
   catch (e) { fails += 1; console.error("FAIL  " + name + ": " + e.message); }
 }
 
-check("normalize eBay and Mercari fake order numbers", function () {
+check("normalize eBay fake order numbers", function () {
   assert.strictEqual(api.normalizeOrderNumber("00-00000-00000"), "000000000000");
   assert.strictEqual(api.normalizeOrderNumber("  m00000000001 "), "M00000000001");
   assert.strictEqual(api.normalizeOrderNumber("12345"), "");
@@ -27,10 +27,10 @@ check("normalize US 5-digit, ZIP+4, and international postal codes", function ()
   assert.strictEqual(api.normalizeShippingZip(""), "");
 });
 
-check("index.html includes Claim Your Vault Card section with all 4 steps", function () {
-  var html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes("Claim Your Vault Card 🗝️"), "missing section title");
-  assert.ok(html.includes("eBay or Mercari purchase history"), "missing step 1");
+check("cards/index.html includes Claim Your Vault Card section with all 4 steps", function () {
+  var html = fs.readFileSync(path.join(__dirname, "../cards/index.html"), "utf8");
+  assert.ok(html.includes("Claim Your Vault Card"), "missing section title");
+  assert.ok(html.includes("eBay purchase history"), "missing step 1");
   assert.ok(html.includes("Claim My Card"), "missing step 2 / CTA");
   assert.ok(html.includes("order number and the shipping ZIP"), "missing step 3");
   assert.ok(html.includes("lands on your personal page"), "missing step 4");
