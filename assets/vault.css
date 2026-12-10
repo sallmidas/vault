@@ -681,6 +681,12 @@ a.wall-item:hover { border-color: rgba(243,208,137,0.45); }
   border-radius: 0.7rem;
   background: #05060a;
 }
+.video-card video {
+  aspect-ratio: 1 / 1;
+  margin-top: 0;
+}
+.video-card h3 { margin-top: 0.75rem; }
+.artist-videos { margin-top: 1.6rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
 .song-card .btn {
   width: 100%;
   margin-top: 0.8rem;
