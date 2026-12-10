@@ -162,3 +162,29 @@
   .studio-release { grid-template-columns: 8.25rem minmax(0, 1fr); }
   .studio-release-actions { grid-template-columns: 1fr; }
 }
+
+/* Management & Booking: small contact block for artist management. */
+.studio-management {
+  width: min(100%, 32rem);
+  margin: 2.6rem auto 0;
+  padding: 0 1.1rem 1.3rem;
+  text-align: center;
+  border: 1px solid rgba(243, 208, 137, 0.22);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(30, 33, 39, 0.55), rgba(12, 13, 17, 0.8));
+  scroll-margin-top: 5rem;
+}
+.studio-management .studio-sec { margin: 1.2rem auto 0.7rem; }
+.studio-mgmt-contact {
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+.studio-mgmt-mail {
+  color: var(--gold-bright);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.studio-mgmt-mail:hover,
+.studio-mgmt-mail:focus-visible { color: #ffe6a8; }
