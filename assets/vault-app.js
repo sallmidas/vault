@@ -540,12 +540,12 @@
       if (mode === "order_zip") {
         box.innerHTML =
           '<h2>' + (cardNo ? "Claim Card No. " + cardNo : "Claim My Card") + '</h2>' +
-          '<p class="c-intro">Enter the order number from your eBay or Mercari purchase history and your shipping ZIP. We check both privately and never show them.</p>' +
+          '<p class="c-intro">Enter the order number from your eBay purchase history and your shipping ZIP. We check both privately and never show them.</p>' +
           '<form class="vform" novalidate data-k="order-zip">' +
             '<div class="claim-form-row">' +
               '<div class="vfield"><label for="c-order">Order number</label>' +
               '<input id="c-order" autocomplete="off" spellcheck="false" maxlength="40" required placeholder="e.g. 12-34567-89012 or m12345678901" aria-describedby="c-order-help">' +
-              '<p class="help" id="c-order-help">From your eBay or Mercari purchase history.</p></div>' +
+              '<p class="help" id="c-order-help">From your eBay purchase history.</p></div>' +
               '<div class="vfield"><label for="c-zip">Shipping ZIP</label>' +
               '<input id="c-zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" required placeholder="12345" aria-describedby="c-zip-help">' +
               '<p class="help" id="c-zip-help">5-digit shipping ZIP code.</p></div>' +
@@ -573,7 +573,7 @@
           var rawOrder = orderInp.value.trim();
           var rawZip = zipInp.value.trim();
           if (!normOrder(rawOrder)) {
-            setStatus(st, "Enter your full eBay or Mercari order number.", "is-error");
+            setStatus(st, "Enter your full eBay order number.", "is-error");
             orderInp.focus();
             return;
           }
@@ -841,9 +841,9 @@
       claimBox.hidden = false;
       claimFlow(claimBox, { cardNo: no, founder: founder,
         signInNote: founder ? "This Founder's card is reserved for the Founder claim. It unlocks once, with the private Founder code."
-                  : "Your order number and shipping ZIP are your key. Sign in with your email, pick a handle, then enter your eBay or Mercari order number and shipping ZIP to unlock this card.",
+                  : "Your order number and shipping ZIP are your key. Sign in with your email, pick a handle, then enter your eBay order number and shipping ZIP to unlock this card.",
         signInStep4: founder ? "Enter the private Founder code." : "Enter your order number and shipping ZIP.",
-        signInAfter: founder ? "" : "Find your order number in your eBay or Mercari purchase history. We check it and your shipping ZIP privately and never show them.",
+        signInAfter: founder ? "" : "Find your order number in your eBay purchase history. We check it and your shipping ZIP privately and never show them.",
         onClaimed: load });
     }
     function load() {
@@ -1039,7 +1039,7 @@
         (cards.length ? '<ul class="cgrid">' + cards.map(function (c) {
           var info = cardInfo(c.card_no);
           return '<li class="ctile"><a href="' + cardUrl(c.card_no) + '"><div class="thumb">' + cardThumb(c.card_no, info) + '</div><div class="meta"><div class="no">No. ' + esc(c.card_no) + '</div><div class="nm">' + esc(c.character) + '</div><div class="st is-claimed">Claimed ' + esc(fmtDate(c.claimed_at)) + '</div></div></a></li>';
-        }).join("") + '</ul>' : '<div class="empty-state"><strong>Your vault is empty</strong>Claim your first card below with your eBay or Mercari order number and shipping ZIP.</div>') +
+        }).join("") + '</ul>' : '<div class="empty-state"><strong>Your vault is empty</strong>Claim your first card below with your eBay order number and shipping ZIP.</div>') +
       '</section>' +
       '<section class="vpanel" id="mv-claim" style="margin-top:1.2rem"></section>' +
       '<section class="vpanel" aria-labelledby="mv-founder"><h2 id="mv-founder">Founder\'s Collection</h2>' +
