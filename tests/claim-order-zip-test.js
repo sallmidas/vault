@@ -27,9 +27,9 @@ check("normalize US 5-digit, ZIP+4, and international postal codes", function ()
   assert.strictEqual(api.normalizeShippingZip(""), "");
 });
 
-check("index.html includes Claim Your Vault Card section with all 4 steps", function () {
-  var html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(html.includes("Claim Your Vault Card 🗝️"), "missing section title");
+check("cards/index.html includes Claim Your Vault Card section with all 4 steps", function () {
+  var html = fs.readFileSync(path.join(__dirname, "../cards/index.html"), "utf8");
+  assert.ok(html.includes("Claim Your Vault Card"), "missing section title");
   assert.ok(html.includes("eBay or Mercari purchase history"), "missing step 1");
   assert.ok(html.includes("Claim My Card"), "missing step 2 / CTA");
   assert.ok(html.includes("order number and the shipping ZIP"), "missing step 3");

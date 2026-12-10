@@ -4,7 +4,7 @@
 (function () {
   var base = {
     siteUrl: "https://vaultedshelf.com/",
-    storePath: "store/",            // vaultedshelf.com/store → eBay shop (redirect lives in /store/)
+    storePath: "shop/",             // the Shop page; the eBay store link lives there (old /store/ still redirects to eBay)
     supabase: {
       url: "https://yzfhecjvuorvvsrfoktt.supabase.co",
       anonKey: "sb_publishable_mJYL7HRJypKvKykN2ZNtHw_Wi7mmOW9"
