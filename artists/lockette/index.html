@@ -35,7 +35,10 @@
     "@type": ["MusicGroup", "Person"],
     "name": "Lockette",
     "url": "https://vaultedshelf.com/artists/lockette/",
-    "image": "https://vaultedshelf.com/assets/lockette/lockette.jpg",
+    "image": [
+      "https://vaultedshelf.com/assets/lockette/lockette.jpg",
+      "https://vaultedshelf.com/assets/lockette/lockette-real.jpg"
+    ],
     "email": "vaultedshelf@gmail.com",
     "description": "Lockette is a Vaulted Shelf mascot who keeps the keys and the clock. One turn of her emerald key rewinds the trouble.",
     "affiliation": {
@@ -63,14 +66,25 @@
         <h1>Lockette</h1>
         <p>Mascot</p>
       </header>
-      <figure class="artist-portrait artist-hero">
-        <picture>
-          <source type="image/webp" srcset="../../assets/lockette/lockette.webp">
-          <img src="../../assets/lockette/lockette.jpg" width="781" height="1400"
-               alt="Lockette with pink hair, a gold heart eyepatch, and neon light behind her"
-               fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
+      <div class="artist-looks">
+        <figure class="artist-portrait artist-hero">
+          <picture>
+            <source type="image/webp" srcset="../../assets/lockette/lockette.webp">
+            <img src="../../assets/lockette/lockette.jpg" width="781" height="1400"
+                 alt="Lockette with pink hair, a gold heart eyepatch, and neon light behind her"
+                 fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+        <figure class="artist-portrait artist-real">
+          <picture>
+            <source type="image/webp" srcset="../../assets/lockette/lockette-real.webp">
+            <img src="../../assets/lockette/lockette-real.jpg" width="1200" height="1600"
+                 alt="Lockette with a pink and silver bob, a gold heart eyepatch, a sequined jacket traced in neon light, and a microphone"
+                 decoding="async">
+          </picture>
+          <figcaption>Real-life look</figcaption>
+        </figure>
+      </div>
       <section class="vpanel artist-bio" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <p>Lockette is a Vaulted Shelf mascot who keeps the keys and the clock. One turn of her emerald key rewinds the trouble, and she is still smiling when time snaps back.</p>
