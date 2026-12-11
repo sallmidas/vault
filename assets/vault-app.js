@@ -265,6 +265,7 @@
   var NAV = [
     ["cards", "Vault Cards", BASE + "cards/"],
     ["videos", "Vault Videos", BASE + "videos/"],
+    ["studios", "Studios", BASE + "studios/"],
     ["artists", "Artists", BASE + "artists/"],
     ["vault", "My Vault", BASE + "vault/"],
     ["shop", "Shop", STORE]

@@ -736,6 +736,60 @@ a.wall-item:hover { border-color: rgba(243,208,137,0.45); }
   height: 352px;
   border: 0;
 }
+
+/* ---------- Studios: featured YouTube music videos ---------- */
+.studio-videos { margin-top: 0.2rem; }
+.studio-feature {
+  width: min(100%, 56rem);
+  margin: 0 auto;
+  padding: 0.85rem 0.85rem 1.15rem;
+  background: linear-gradient(180deg, rgba(30, 33, 39, 0.72), rgba(12, 13, 17, 0.9));
+  border: 1px solid rgba(243, 208, 137, 0.22);
+  border-radius: 1rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+.yt-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  background: #05060a;
+}
+.yt-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.studio-feature h2 {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  line-height: 1.25;
+  text-align: center;
+}
+.studio-feature .song-by {
+  margin-top: 0.25rem;
+  text-align: center;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+}
+.studio-blurb {
+  margin: 0.55rem auto 0;
+  max-width: 36rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.studio-feature .artist-listen .btn { width: min(100%, 18rem); }
 .artist-listen {
   display: flex;
   justify-content: center;
