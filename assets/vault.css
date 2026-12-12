@@ -623,7 +623,7 @@ a.wall-item:hover { border-color: rgba(243,208,137,0.45); }
   border-radius: 0;
   box-shadow: none;
 }
-/* Lockette: character art beside the real-life photo. Other artist pages are unchanged. */
+/* Lockette: character art beside her photo. Other artist pages are unchanged. */
 .artist-looks {
   display: grid;
   gap: 1.15rem;
@@ -667,27 +667,6 @@ a.wall-item:hover { border-color: rgba(243,208,137,0.45); }
   border: 0;
   border-radius: 0;
   box-shadow: none;
-}
-.artist-real figcaption {
-  position: absolute;
-  z-index: 1;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  max-width: calc(100% - 1.5rem);
-  margin: 0;
-  padding: 0.4rem 0.75rem 0.36rem;
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--gold-bright);
-  background: rgba(7, 8, 11, 0.8);
-  border: 1px solid rgba(243, 208, 137, 0.55);
-  border-radius: 999px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
 }
 .artist-bio p {
   font-size: 1.05rem;
