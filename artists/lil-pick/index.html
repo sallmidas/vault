@@ -35,7 +35,10 @@
     "@type": ["MusicGroup", "Person"],
     "name": "Lil Pick",
     "url": "https://vaultedshelf.com/artists/lil-pick/",
-    "image": "https://vaultedshelf.com/assets/lil-pick/lil-pick.jpg",
+    "image": [
+      "https://vaultedshelf.com/assets/lil-pick/lil-pick.jpg",
+      "https://vaultedshelf.com/assets/lil-pick/lil-pick-real.jpg"
+    ],
     "email": "vaultedshelf@gmail.com",
     "description": "Lil Pick is the locksmith of The Vaulted Shelf. Cap back and lock lit, he shows up when a door was never meant to stay shut.",
     "affiliation": {
@@ -66,14 +69,24 @@
         <h1>Lil Pick</h1>
         <p>Mascot and rapper</p>
       </header>
-      <figure class="artist-portrait">
-        <picture>
-          <source type="image/webp" srcset="../../assets/lil-pick/lil-pick.webp">
-          <img src="../../assets/lil-pick/lil-pick.jpg" width="1400" height="1400"
-               alt="Lil Pick in a backwards cap and sequined jacket, lock pendant glowing, one hand raised"
-               fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
+      <div class="artist-looks">
+        <figure class="artist-portrait artist-hero">
+          <picture>
+            <source type="image/webp" srcset="../../assets/lil-pick/lil-pick.webp">
+            <img src="../../assets/lil-pick/lil-pick.jpg" width="1400" height="1400"
+                 alt="Lil Pick in a backwards cap and sequined jacket, lock pendant glowing, one hand raised"
+                 fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+        <figure class="artist-portrait artist-real">
+          <picture>
+            <source type="image/webp" srcset="../../assets/lil-pick/lil-pick-real.webp">
+            <img src="../../assets/lil-pick/lil-pick-real.jpg" width="1200" height="1600"
+                 alt="Lil Pick in a backwards cap and sunglasses, a sequined jacket traced in purple light, a padlock pendant, and glitter high-tops, one hand raised"
+                 decoding="async">
+          </picture>
+        </figure>
+      </div>
       <section class="vpanel artist-bio" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <p>Lil Pick is the locksmith of The Vaulted Shelf. Cap back and lock lit, he shows up when a door was never meant to stay shut.</p>
