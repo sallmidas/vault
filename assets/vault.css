@@ -623,7 +623,7 @@ a.wall-item:hover { border-color: rgba(243,208,137,0.45); }
   border-radius: 0;
   box-shadow: none;
 }
-/* Lockette: character art beside her photo. Other artist pages are unchanged. */
+/* Character art beside a photo. Artist pages without .artist-looks stay a single portrait. */
 .artist-looks {
   display: grid;
   gap: 1.15rem;
