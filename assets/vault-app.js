@@ -9,6 +9,7 @@
   var BASE = document.body.getAttribute("data-base") || "";
   var PAGE = document.body.getAttribute("data-page") || "home";
   var STORE = BASE + (cfg.storePath || "shop/");
+  var PRESENTATION = cfg.presentationOnly !== false;
 
   // ---------- utils ----------
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -100,7 +101,7 @@
       return String(ca.copy || "").localeCompare(String(cb.copy || ""), undefined, { numeric: true });
     });
   }
-  // Front-page showcase: one tile per mascot (the 1/12 art), not every issued copy.
+  // Front-page showcase: one tile per original character (the 1/12 art), not every issued copy.
   function afterDarkShowcaseNums() {
     var seen = {}, out = [];
     afterDarkNums().forEach(function (n) {
@@ -262,7 +263,12 @@
   }
 
   // ---------- Nav + footer ----------
-  var NAV = [
+  var NAV = PRESENTATION ? [
+    ["videos", "Vault Videos", BASE + "videos/"],
+    ["studios", "Studios", BASE + "studios/"],
+    ["artists", "Artists", BASE + "artists/"],
+    ["shop", "Shop", STORE]
+  ] : [
     ["cards", "Vault Cards", BASE + "cards/"],
     ["videos", "Vault Videos", BASE + "videos/"],
     ["studios", "Studios", BASE + "studios/"],
@@ -270,6 +276,9 @@
     ["vault", "My Vault", BASE + "vault/"],
     ["shop", "Shop", STORE]
   ];
+  var FOOT_NAV = PRESENTATION
+    ? NAV.concat([["cards", "Collector cards", BASE + "cards/"]])
+    : NAV;
   function renderNav() {
     var slot = $("#vnav-slot");
     if (!slot) return;
@@ -283,7 +292,7 @@
       '<nav class="vnav' + (overlay ? " is-overlay" : "") + '" aria-label="Main">' +
         '<a class="vnav-brand" href="' + (BASE || "./") + '">' + '<img class="vnav-logo" src="' + BASE + 'assets/logo.webp" width="512" height="512" alt=""><span>The Vaulted Shelf</span></a>' +
         '<ul class="vnav-links">' + links + '</ul>' +
-        '<a class="vnav-account" id="vnav-account" href="' + BASE + 'vault/">Sign in</a>' +
+        (PRESENTATION ? "" : '<a class="vnav-account" id="vnav-account" href="' + BASE + 'vault/">Sign in</a>') +
         '<button class="vnav-menu" type="button" aria-expanded="false" aria-controls="vnav-drawer" aria-label="Menu">' +
           '<svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
       '</nav>' +
@@ -300,13 +309,15 @@
       var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 40); };
       window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
     }
-    onAuth(function (s) {
-      var a = $("#vnav-account");
-      if (!a) return;
-      if (s.session && s.profile && s.profile.handle) a.textContent = "@" + s.profile.handle;
-      else if (s.session) a.textContent = "My Vault";
-      else a.textContent = "Sign in";
-    });
+    if (!PRESENTATION) {
+      onAuth(function (s) {
+        var a = $("#vnav-account");
+        if (!a) return;
+        if (s.session && s.profile && s.profile.handle) a.textContent = "@" + s.profile.handle;
+        else if (s.session) a.textContent = "My Vault";
+        else a.textContent = "Sign in";
+      });
+    }
   }
   function vaultContactAddr() {
     return ["vaulted", "shelf"].join("") + "@" + ["gmail", "com"].join(".");
@@ -314,7 +325,7 @@
   // Social accounts shown in the footer. Add or edit entries here: [network, url, handle].
   var SOCIALS = [
     ["Instagram", "https://www.instagram.com/vaultedshelfstudios/", "@vaultedshelfstudios"],
-    ["TikTok", "https://www.tiktok.com/@vaultedshelfstudi", "@vaultedshelfstudi"],
+    ["TikTok", "https://www.tiktok.com/@vaultedshelfstudios", "@vaultedshelfstudios"],
     ["YouTube", "https://www.youtube.com/@VaultedShelfStudios", "@VaultedShelfStudios"]
   ];
   function renderFooter() {
@@ -324,8 +335,9 @@
     slot.outerHTML = '<footer class="vfoot"><img class="vfoot-logo" src="' + BASE + 'assets/logo.webp" width="512" height="512" alt="The Vaulted Shelf" loading="lazy">' +
       '<ul class="vfoot-social" aria-label="Follow The Vaulted Shelf">' + SOCIALS.map(function (x) {
         return '<li><a href="' + x[1] + '" target="_blank" rel="noopener noreferrer">' + x[0] + ' <span>' + x[2] + '</span></a></li>';
-      }).join("") + '</ul><nav aria-label="Footer">' + NAV.map(function (n) {
-      return '<a href="' + n[2] + '">' + n[1] + '</a>';
+      }).join("") + '</ul><nav aria-label="Footer">' + FOOT_NAV.map(function (n) {
+      var quiet = PRESENTATION && n[0] === "cards" ? ' class="vfoot-quiet"' : "";
+      return '<a href="' + n[2] + '"' + quiet + '>' + n[1] + '</a>';
     }).join("") + '</nav><p>The Vaulted Shelf · One Key · One Vault</p>' +
       '<p class="tiny">Not affiliated with or endorsed by Funko or any rights holder.</p>' +
       '<p class="vfoot-contact"><span class="vfoot-kicker">Contact the vault</span>' +
@@ -787,13 +799,13 @@
         (info ? '<p class="cp-sub">' + esc([info.line, info.pop, info.tier].filter(Boolean).join(" · ")) + '</p>' : "") +
         (info && info.note ? '<p class="tiny" style="margin-top:.3rem">' + esc(info.note) + '</p>' : "") +
         (dates.length ? '<ul class="cp-dates">' + dates.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
-        '<p class="claim-badge" id="cp-badge" aria-live="polite">Checking the vault…</p>' +
+        (PRESENTATION ? "" : '<p class="claim-badge" id="cp-badge" aria-live="polite">Checking the vault…</p>') +
         '<p class="cp-views" id="cp-views" hidden></p>' +
       '</div>' +
       '<div class="cp-grid">' +
         '<div class="cp-art">' + art + '</div>' +
         '<div class="cp-side">' +
-          '<section class="vpanel" id="cp-claim" aria-label="Claim this card" hidden></section>' +
+          (PRESENTATION ? "" : '<section class="vpanel" id="cp-claim" aria-label="Claim this card" hidden></section>') +
           (reveal ? '<section class="vpanel" aria-labelledby="cp-rv"><h2 id="cp-rv">Character reveal</h2><div class="media portrait" style="margin-top:.6rem">' + videoCover(reveal.mp4, reveal.poster.replace(/\.jpg$/, ".webp"), "Play the " + title + " reveal", null, reveal.webm) + '</div></section>' : "") +
           (video ? '<section class="vpanel" aria-labelledby="cp-mv"><h2 id="cp-mv">Music video</h2><div class="media portrait" style="margin-top:.6rem">' + videoCover(video.src, video.poster, "Play the " + (video.title || title) + " music video", video.duration) + '</div></section>' : "") +
           (song ? '<section class="vpanel" aria-labelledby="cp-song"><h2 id="cp-song">' + esc(song.title || "Song") + '</h2><audio class="vault-audio" controls preload="none" src="' + esc(song.src) + '"' + (song.type ? ' type="' + esc(song.type) + '"' : "") + '></audio></section>' : "") +
@@ -818,6 +830,7 @@
     });
 
     var badge = $("#cp-badge", root), claimBox = $("#cp-claim", root);
+    if (PRESENTATION) return;
     function paint(d) {
       if (!d || d.found !== true) {
         badge.className = "claim-badge";
@@ -972,15 +985,38 @@
   function renderVideos() {
     var root = $("#videos");
     if (!root) return;
-    root.innerHTML = (DATA.videoOrder || []).map(function (id) {
+    var order = DATA.videoOrder || [];
+    if (!order.length) {
+      root.innerHTML = '<p class="empty-state"><strong>Original videos coming soon</strong>Music videos and character teasers from The Vaulted Shelf will play here.</p>';
+      return;
+    }
+    root.innerHTML = order.map(function (id) {
       var v = DATA.videos[id];
-      var c = v.card ? cardInfo(v.card) : null;
-      return '<article class="vcard" id="v-' + id + '"><div class="media portrait">' + videoCover(v.src, v.poster, "Play " + v.title, v.duration) + '</div>' +
-        '<div class="vmeta"><h3>' + esc(v.title) + '</h3><p class="vsub">' + esc(v.sub) + '</p>' +
-        (c ? '<p class="vlinks"><a href="' + cardUrl(v.card) + '">Vault Collector Card No. ' + v.card + '</a></p><span class="claimed-tag" data-no="' + v.card + '">Unclaimed — waiting in the vault</span>' : '<p class="vlinks"><a href="' + STORE + '">Find it in the shop</a></p>') +
+      if (!v) return "";
+      var shape = v.shape || (v.youtube ? "landscape" : "portrait");
+      var media;
+      if (v.youtube) {
+        media = '<div class="media landscape"><div class="yt-frame">' +
+          '<iframe title="' + esc(v.title) + '" src="https://www.youtube-nocookie.com/embed/' + esc(v.youtube) + '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+          '</div></div>';
+      } else {
+        media = '<div class="media ' + esc(shape) + '">' + videoCover(v.src, v.poster, "Play " + v.title, v.duration) + '</div>';
+      }
+      var extra = "";
+      if (!PRESENTATION) {
+        var c = v.card ? cardInfo(v.card) : null;
+        extra = c
+          ? '<p class="vlinks"><a href="' + cardUrl(v.card) + '">Vault Collector Card No. ' + v.card + '</a></p><span class="claimed-tag" data-no="' + v.card + '">Unclaimed — waiting in the vault</span>'
+          : (v.href ? '<p class="vlinks"><a href="' + esc(v.href) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>' : '<p class="vlinks"><a href="' + STORE + '">Find it in the shop</a></p>');
+      } else if (v.href) {
+        extra = '<p class="vlinks"><a href="' + esc(v.href) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>';
+      }
+      return '<article class="vcard" id="v-' + id + '">' + media +
+        '<div class="vmeta"><h3>' + esc(v.title) + '</h3><p class="vsub">' + esc(v.sub) + '</p>' + extra +
         '</div></article>';
     }).join("");
     wireVideoCovers(root);
+    if (PRESENTATION) return;
     getWall().then(function (w) {
       if (!w) return;
       (w.claims || []).forEach(function (c) {
@@ -994,6 +1030,10 @@
   function renderMyVault() {
     var root = $("#myvault");
     if (!root) return;
+    if (PRESENTATION) {
+      root.innerHTML = '<section class="vpanel"><h2>Collector accounts are on hold</h2><p>The Vaulted Shelf is a presentation site for now. Browse the artists, videos, and shop from the menu.</p><p style="margin-top:.9rem"><a class="btn btn-primary" href="' + (BASE || "./") + '">Back to the homepage</a></p></section>';
+      return;
+    }
     var params = new URLSearchParams(location.search);
     var prefill = normNo(params.get("claim") || params.get("card"));
     onAuth(function (s) {
@@ -1116,10 +1156,10 @@
     if (cardParam !== null && no) { document.body.classList.add("is-card"); var nv = $(".vnav"); if (nv) nv.classList.remove("is-overlay"); renderCardPage(no); }
     renderGallery();
   }
-  if (PAGE === "cards") { renderGallery(); renderWall(); }
-  if (PAGE === "wall") renderWall();
+  if (PAGE === "cards") { renderGallery(); if (!PRESENTATION) renderWall(); }
+  if (PAGE === "wall") { if (!PRESENTATION) renderWall(); }
   if (PAGE === "videos") renderVideos();
   if (PAGE === "vault") renderMyVault();
-  initAuth();
+  if (!PRESENTATION) initAuth();
   window.__vault = { state: state, rpc: rpc };
 })();

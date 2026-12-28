@@ -24,13 +24,9 @@
     a { color: #ffe6a8; }
     p { color: #b7b0a2; }
   </style>
-  <script src="../assets/vault-claim-link.js"></script>
   <script>
     (function () {
-      var api = window.__vaultClaimLink;
-      var href = (window.location.search || "") + (window.location.hash || "");
-      var cleaned = api && api.stripCodeFromHref ? api.stripCodeFromHref("/" + href) : ("/" + href);
-      window.location.replace(".." + cleaned);
+      window.location.replace("../");
     })();
   </script>
 </head>
@@ -40,16 +36,5 @@
     <p>Opening the vault.</p>
     <p><a id="fallback" href="../">Continue to The Vaulted Shelf</a></p>
   </main>
-  <script>
-    (function () {
-      var a = document.getElementById("fallback");
-      if (a) {
-        var api = window.__vaultClaimLink;
-        var href = (window.location.search || "") + (window.location.hash || "");
-        var cleaned = api && api.stripCodeFromHref ? api.stripCodeFromHref("/" + href) : ("/" + href);
-        a.href = ".." + cleaned;
-      }
-    })();
-  </script>
 </body>
 </html>

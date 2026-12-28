@@ -27,15 +27,19 @@ check("normalize US 5-digit, ZIP+4, and international postal codes", function ()
   assert.strictEqual(api.normalizeShippingZip(""), "");
 });
 
-check("cards/index.html includes Claim Your Vault Card section with all 4 steps", function () {
+check("cards/index.html keeps claim markup on hold and hides it from the public gallery", function () {
   var html = fs.readFileSync(path.join(__dirname, "../cards/index.html"), "utf8");
-  assert.ok(html.includes("Claim Your Vault Card"), "missing section title");
-  assert.ok(html.includes("eBay purchase history"), "missing step 1");
-  assert.ok(html.includes("Claim My Card"), "missing step 2 / CTA");
-  assert.ok(html.includes("order number and the shipping ZIP"), "missing step 3");
-  assert.ok(html.includes("lands on your personal page"), "missing step 4");
-  assert.ok(html.includes("Each card can be claimed once."), "missing once note");
+  assert.ok(html.includes("Claim Your Vault Card"), "claim copy should stay in the file for restore");
+  assert.ok(/id="claim-card"[^>]*hidden/.test(html) || /hidden[^>]*id="claim-card"/.test(html), "claim section must be hidden");
+  assert.ok(/id="wall-section"[^>]*hidden/.test(html) || /hidden[^>]*id="wall-section"/.test(html), "claimed wall must be hidden");
   assert.ok(!/claim insert in your sleeve/i.test(html), "stale sleeve copy remains");
+});
+
+check("presentationOnly is on so public pages hide accounts and claiming", function () {
+  var cfg = fs.readFileSync(path.join(__dirname, "../assets/vault-config.js"), "utf8");
+  var app = fs.readFileSync(path.join(__dirname, "../assets/vault-app.js"), "utf8");
+  assert.ok(/presentationOnly:\s*true/.test(cfg), "presentationOnly flag missing");
+  assert.ok(/PRESENTATION/.test(app), "vault-app.js must honor presentation mode");
 });
 
 check("vault-app.js uses claim_card_by_order and keeps legacy claim_card_account", function () {

@@ -10,6 +10,8 @@
   --nav-h: 3.6rem;
 }
 
+[hidden] { display: none !important; }
+
 .skip-link {
   position: absolute; left: 0.75rem; top: -3rem; z-index: 100;
   padding: 0.6rem 0.9rem; background: var(--gold); color: var(--gold-ink);
@@ -178,6 +180,9 @@
 .vcard { background: var(--gun-2); border: 1px solid rgba(243,208,137,0.18); border-radius: 1rem; overflow: hidden; }
 .vcard .media { border: 0; border-radius: 0; }
 .vcard .media.portrait { width: 100%; max-height: none; }
+.vcard .media.square { aspect-ratio: 1 / 1; width: 100%; }
+.vcard .media.landscape { aspect-ratio: 16 / 9; width: 100%; }
+.vcard .media.landscape .yt-frame { border-radius: 0; height: 100%; }
 .vcard .vmeta { padding: 0.8rem 0.95rem 1rem; }
 .vcard h3 { font-family: var(--font-display); color: var(--gold-bright); font-size: 1.02rem; letter-spacing: 0.05em; }
 .vcard .vsub { color: var(--muted); font-size: 0.86rem; margin-top: 0.15rem; }
@@ -210,6 +215,7 @@
 .vfoot { text-align: center; padding: 1.8rem 1rem max(2rem, env(safe-area-inset-bottom)); color: var(--dim); font-size: 0.8rem; border-top: 1px solid rgba(243,208,137,0.1); }
 .vfoot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.2rem 1rem; margin-bottom: 0.8rem; }
 .vfoot nav a { color: var(--muted); text-decoration: none; min-height: 2.2rem; display: inline-flex; align-items: center; }
+.vfoot nav a.vfoot-quiet { color: var(--dim); font-size: 0.72rem; letter-spacing: 0.04em; }
 .vfoot .vfoot-odometer {
   margin: 0.9rem 0 0.2rem;
   font-family: var(--font-display);
