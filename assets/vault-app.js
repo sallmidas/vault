@@ -996,9 +996,9 @@
       var shape = v.shape || (v.youtube ? "landscape" : "portrait");
       var media;
       if (v.youtube) {
-        media = '<div class="media landscape"><div class="yt-frame">' +
-          '<iframe title="' + esc(v.title) + '" src="https://www.youtube-nocookie.com/embed/' + esc(v.youtube) + '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
-          '</div></div>';
+        media = '<div class="media landscape">' +
+          '<iframe title="' + esc(v.title) + '" src="https://www.youtube-nocookie.com/embed/' + esc(v.youtube) + '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+          '</div>';
       } else {
         media = '<div class="media ' + esc(shape) + '">' + videoCover(v.src, v.poster, "Play " + v.title, v.duration) + '</div>';
       }
