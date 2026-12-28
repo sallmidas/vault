@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script src="assets/vault-claim-link.js"></script>
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080b">
   <meta name="description" content="The Vaulted Shelf: original music, characters and collectibles. Meet Lil Pick, Lockette and Lil Wing, watch the vault videos, and shop the collection.">
@@ -26,7 +25,7 @@
   <!--
     ============================================================
     The Vaulted Shelf — destination URLs (edit here)
-    Vault Collector Cards are claimed by order number and shipping ZIP.
+    Collector claiming, accounts, and the newsletter are on hold.
     Keep every shop / reward / collection link in this one block
     so they are easy to change later without hunting through markup.
     ============================================================
@@ -107,7 +106,7 @@
       <p class="card-claim-hero" id="card-claim-hero" hidden></p>
 
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="vault/">Open My Vault</a>
+        <a class="btn btn-primary" href="artists/">Meet the Artists</a>
         <a class="btn btn-ghost" id="btn-ebay"
            href="shop/">Visit the Shop</a>
       </div>
@@ -161,12 +160,12 @@
           <p class="spot-by">Lil Pick ft. Lockette</p>
           <p>Lil Pick's first explicit song. Dark horror-drill built on a music-box loop, lock-click effects and a beat switch that goes off.</p>
           <div class="spot-actions">
-            <a class="btn btn-primary" href="https://distrokid.com/hyperfollow/lilpick/tumble-talk" target="_blank" rel="noopener noreferrer">Pre-save</a>
+            <a class="btn btn-primary" href="https://distrokid.com/hyperfollow/lilpick/tumble-talk" target="_blank" rel="noopener noreferrer">Listen Now</a>
             <a class="btn btn-ghost" href="artists/lil-pick/">Meet Lil Pick</a>
           </div>
         </section>
 
-        <section class="panel reveal vault-cta" id="my-vault" aria-labelledby="vault-cta-title">
+        <section class="panel reveal vault-cta" id="my-vault" hidden aria-labelledby="vault-cta-title">
           <p class="kicker">Collectors</p>
           <h2 id="vault-cta-title">Open your Vault</h2>
           <p>Own a Vault Collector Card? Sign in with your email, then claim it with your order number and shipping ZIP.</p>
@@ -176,7 +175,7 @@
           </div>
         </section>
 
-        <section class="panel join reveal" id="join" aria-labelledby="join-title">
+        <section class="panel join reveal" id="join" hidden aria-labelledby="join-title">
         <div class="panel-corners" aria-hidden="true">
           <span class="tl"></span><span class="tr"></span>
           <span class="bl"></span><span class="br"></span>
@@ -210,7 +209,7 @@
 
   <div id="vfoot-slot">
   <footer class="vfoot">
-    <nav aria-label="Footer"><a href="cards/">Vault Cards</a><a href="videos/">Vault Videos</a><a href="artists/">Artists</a><a href="vault/">My Vault</a><a href="shop/">Shop</a></nav>
+    <nav aria-label="Footer"><a href="videos/">Vault Videos</a><a href="studios/">Studios</a><a href="artists/">Artists</a><a href="shop/">Shop</a><a href="cards/">Collector cards</a></nav>
     <p>The Vaulted Shelf · One Key · One Vault</p>
     <p class="vfoot-contact"><span class="vfoot-kicker">Contact the vault</span>
       For press, collabs and important inquiries.<br>

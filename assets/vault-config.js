@@ -5,6 +5,9 @@
   var base = {
     siteUrl: "https://vaultedshelf.com/",
     storePath: "shop/",             // the Shop page; the eBay store link lives there (old /store/ redirects here too)
+    // Presentation-only public site: hide newsletter, accounts, and card claiming.
+    // Flip to false to restore those flows without rewriting the pages.
+    presentationOnly: true,
     supabase: {
       url: "https://yzfhecjvuorvvsrfoktt.supabase.co",
       anonKey: "sb_publishable_mJYL7HRJypKvKykN2ZNtHw_Wi7mmOW9"

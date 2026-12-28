@@ -53,7 +53,7 @@ window.VAULT_DATA = {
     "018": { name: "Superbad Trio", line: "Superbad", pop: "#175 · #176 · #177", tier: "Collector", art: true, orderKey: true },
     "019": { name: "Chris Mannix", line: "The Hateful Eight", pop: "#258", tier: "Collector", art: true, orderKey: true },
 
-    // Vault After Dark Set 1 — original mascot cards (post-Mannix design).
+    // Vault After Dark Set 1 — original character cards (post-Mannix design).
     // series: "after-dark-1" keeps them off the Claimed Wall waiting list
     // and is the only series shown on the Vault Cards gallery.
     "020": { name: "Tumbler", line: "Vault After Dark", pop: "Set 1 · #1 · 1/12", tier: "Original", art: true, series: "after-dark-1", setNo: 1, copy: "1/12" },
@@ -85,8 +85,41 @@ window.VAULT_DATA = {
     "046": { name: "Ace the Vault Mind", line: "Vault After Dark", pop: "Set 1 · #3 · 5/12", tier: "Original", art: true, series: "after-dark-1", setNo: 3, copy: "5/12" },
     "048": { name: "The Shadow Keeper", line: "Vault After Dark", pop: "Set 1 · #6 · 5/12", tier: "Original", art: true, series: "after-dark-1", setNo: 6, copy: "5/12" }
   },
-  // Vault Videos. src paths are relative to the site root.
+  // Public Vault Videos: original Vaulted Shelf music videos and teasers only.
+  // src / poster paths are relative to the site root.
   videos: {
+    "campana": {
+      title: "Campana sobre Campana", sub: "Lil Pick ft. Lockette",
+      youtube: "tWZuIc-OihU",
+      href: "https://www.youtube.com/watch?v=tWZuIc-OihU",
+      poster: "https://i.ytimg.com/vi/tWZuIc-OihU/hqdefault.jpg",
+      duration: "", ratio: "16 / 9", shape: "landscape"
+    },
+    "frost-a-click": {
+      title: "Frost-a-Click", sub: "Lil Pick ft. Lil Wing",
+      src: "assets/lil-wing/frost-teaser.mp4", poster: "assets/lil-wing/frost-poster.jpg",
+      duration: "0:12", ratio: "9 / 16", shape: "portrait"
+    },
+    "through-the-crack": {
+      title: "Through the Crack", sub: "Lil Pick ft. Lil Wing",
+      src: "assets/lil-wing/crack-teaser.mp4", poster: "assets/lil-wing/crack-poster.jpg",
+      duration: "0:20", ratio: "9 / 16", shape: "portrait"
+    },
+    "cascabel": {
+      title: "Cascabel (Jingle Bells)", sub: "Lil Pick ft. Lockette",
+      src: "assets/lockette/cascabel-short.mp4", poster: "assets/lockette/cascabel-poster.jpg",
+      duration: "0:17", ratio: "1 / 1", shape: "square"
+    },
+    "jingle-rock": {
+      title: "Jingle Bells (Rock Version)", sub: "Lil Pick ft. Lockette",
+      src: "assets/lockette/rock-short.mp4", poster: "assets/lockette/rock-poster.jpg",
+      duration: "0:16", ratio: "1 / 1", shape: "square"
+    }
+  },
+  videoOrder: ["campana", "frost-a-click", "through-the-crack", "cascabel", "jingle-rock"],
+  // Archived third-party Funko videos. Files stay in the repo; they are not shown
+  // on the public Vault Videos page.
+  archivedVideos: {
     "daemon-149": {
       title: "Daemon Targaryen", sub: "Pop! Digital #149 · House of the Dragon",
       src: "assets/videos/daemon-149.mp4", poster: "assets/videos/daemon-149-poster.webp",
@@ -102,6 +135,5 @@ window.VAULT_DATA = {
       src: "assets/videos/kuromi-111.mp4", poster: "assets/videos/kuromi-111-poster.webp",
       duration: "1:00", ratio: "9 / 16"
     }
-  },
-  videoOrder: ["daemon-149", "marvin-415", "kuromi-111"]
+  }
 };
